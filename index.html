@@ -323,6 +323,58 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
   .code-window{font-size:11.5px}
   .fc2{left:4px;bottom:auto;top:44%}
 }
+/* ---------- update: progress, palette, process, faq, cta ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:210;border-radius:0 99px 99px 0}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;color:var(--muted);background:var(--input)}
+.search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:50px}
+.search-box input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:15px;min-height:48px}
+.search-box input:focus{outline:none}
+.search-box:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.16)}
+#projectCount{color:var(--muted);font-size:13.5px;font-family:"JetBrains Mono",monospace}
+#noResults{display:none;text-align:center;padding:44px 20px;color:var(--muted)}
+#noResults.show{display:block}
+.now-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.now-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.now-item b{display:block;font-size:12px;letter-spacing:.14em;color:var(--cyan);font-family:"JetBrains Mono",monospace;margin-bottom:6px}
+.now-item span{font-size:14.5px;color:var(--muted)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.step{position:relative;padding:26px 22px}
+.step .num{font-family:Sora;font-size:42px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:17px;margin:12px 0 7px}
+.step p{color:var(--muted);font-size:14.5px}
+.step::after{content:"→";position:absolute;right:-16px;top:34px;color:var(--cyan);font-weight:800;z-index:2}
+.step:last-child::after{display:none}
+.faq-list{display:grid;gap:12px;max-width:860px;margin-inline:auto}
+.faq{padding:0;overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:20px 22px;font-weight:700;font-size:16px;min-height:60px}
+.faq .plus{flex:none;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px;transition:.3s}
+.faq.open .plus{transform:rotate(45deg)}
+.faq .ans{display:none;padding:0 22px 22px;color:var(--muted);font-size:15px}
+.faq.open .ans{display:block}
+.cta-banner{position:relative;overflow:hidden;border-radius:28px;padding:52px 40px;text-align:center;background:linear-gradient(120deg,rgba(139,92,246,.92),rgba(6,182,212,.88));color:#fff;box-shadow:0 30px 70px rgba(139,92,246,.35)}
+.cta-banner h2{font-size:clamp(28px,4.4vw,42px);font-weight:800;margin-bottom:12px}
+.cta-banner p{opacity:.92;max-width:560px;margin:0 auto 26px}
+.cta-banner .btn{background:#fff;color:#4c1d95;box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.cta-banner .btn-ghost2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.palette-back{position:fixed;inset:0;z-index:180;background:rgba(5,5,10,.68);backdrop-filter:blur(8px);display:none;place-items:start center;padding:12vh 16px 16px}
+.palette-back.open{display:grid}
+.palette{width:min(620px,100%);background:var(--card-solid);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);animation:pop .25s ease}
+.palette input{width:100%;padding:19px 20px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:16.5px;min-height:58px}
+.palette input:focus{outline:none}
+.palette-results{max-height:46vh;overflow-y:auto;padding:8px}
+.palette-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:13px;min-height:52px}
+.palette-item i{width:38px;height:38px;flex:none;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-style:normal}
+.palette-item b{display:block;font-size:15px}
+.palette-item span{color:var(--muted);font-size:13px}
+.palette-item.sel,.palette-item:hover{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.palette-foot{display:flex;gap:16px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.card{--mx:50%;--my:50%}
+@media(hover:hover){.project::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(139,92,246,.14),transparent 45%);pointer-events:none;z-index:1}}
+.project{position:relative}
+.clock-chip{display:inline-flex;gap:8px;align-items:center;margin-left:10px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+@media(max-width:1020px){.process{grid-template-columns:1fr 1fr}.step::after{display:none}}
+@media(max-width:640px){.now-strip,.process{grid-template-columns:1fr}.cta-banner{padding:38px 22px}.clock-chip{display:flex;margin:12px 0 0}.palette-back{padding-top:8vh}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -340,6 +392,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
   </div>
 </div>
 
+<div id="progress" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 
 <header>
@@ -354,6 +407,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
       <a href="#blog">Blog</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <button class="icon-btn" id="paletteBtn" aria-label="Search this site (Ctrl+K)" title="Search — Ctrl+K">🔍</button>
       <button class="icon-btn" id="themeBtn" aria-label="Switch to light mode" title="Theme">☀️</button>
       <button class="btn btn-primary btn-sm btn-cv" data-cv>⬇ Download CV</button>
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -373,7 +427,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="status"><span class="dot"></span> Available for work — open to new projects</span>
+        <span class="status"><span class="dot"></span> Available for work — open to new projects</span><span class="clock-chip">🇧🇩 Dhaka <span id="dhakaClock">--:--</span></span>
         <h1>Hi, I'm <span class="grad-text">Meraj</span></h1>
         <div class="role"><span id="typed">Full-Stack Software Developer</span><span class="caret" aria-hidden="true"></span></div>
         <p class="lead">I build complete products end to end — e-commerce platforms, restaurant systems, offline-first mobile apps and voice assistants — from database and API to a polished interface people actually enjoy using.</p>
@@ -445,6 +499,11 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
         <p>I'm <b>Meraj</b>, a full-stack software developer from Bangladesh. I design and build complete applications: the interface people touch, the API behind it, and the database that keeps it honest.</p>
         <p>My recent work includes <b>Fast Saler</b>, a live e-commerce store with admin and delivery panels; <b>Kasba Kitchen</b>, a restaurant ordering system with reservations and order tracking; a <b>Bangladesh-only map</b> covering 55,828 places; a <b>Brahmanbaria weather app</b> for all 9 upazilas and 1,314 villages; and <b>Nova</b>, a voice assistant that runs a phone by spoken commands in Bengali, Banglish and English.</p>
         <p>I care about the details users feel: fast loading, offline fallback when the network drops, clear Bangla/English interfaces, and designs that look hand-made for the business — never generic.</p>
+        <div class="now-strip">
+          <div class="now-item"><b>NOW BUILDING</b><span>This premium portfolio — Phase 1 frontend, Django backend next.</span></div>
+          <div class="now-item"><b>NOW IMPROVING</b><span>Fast Saler &amp; Kasba Kitchen — live stores, refined from real use.</span></div>
+          <div class="now-item"><b>OPEN TO</b><span>Freelance stores, restaurant systems, apps &amp; REST APIs.</span></div>
+        </div>
         <div class="interests">
           <span class="chip hot">Product building</span><span class="chip">Offline-first apps</span>
           <span class="chip">Voice interfaces</span><span class="chip">Local-language UX</span>
@@ -513,6 +572,10 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
       <h2>Real products, <span class="grad-text">live &amp; in use</span></h2>
       <p>Every project below is a real build — open the details to see features, stack and live links.</p>
     </div>
+    <div class="search-row reveal">
+      <label class="search-box"><span aria-hidden="true">🔍</span><input id="projectSearch" type="search" placeholder="Search projects — try “offline”, “payment”, “voice”…" aria-label="Search projects"></label>
+      <span id="projectCount" aria-live="polite"></span>
+    </div>
     <div class="filters reveal" role="group" aria-label="Filter projects">
       <button class="filter-btn on" data-filter="all">All Projects</button>
       <button class="filter-btn" data-filter="web">Web Applications</button>
@@ -521,6 +584,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
       <button class="filter-btn" data-filter="ai">AI / Voice</button>
     </div>
     <div class="grid3" id="projectGrid"></div>
+    <div class="card" id="noResults"><p style="font-size:34px" aria-hidden="true">🔎</p><h3 style="margin:8px 0">No project matches that search</h3><p>Try a different word, or clear the search to see everything.</p><button class="btn btn-primary btn-sm" id="clearSearch" style="margin-top:16px">Clear search</button></div>
   </div>
 </section>
 
@@ -533,6 +597,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
       <p>From a landing page to a full ordering system with payments and panels.</p>
     </div>
     <div class="grid3" id="serviceGrid"></div>
+    <div class="sec-head reveal" style="margin-top:72px;margin-bottom:6px">
+      <span class="eyebrow">How I Work</span>
+      <h2>From idea to <span class="grad-text">live product</span></h2>
+    </div>
+    <div class="process">
+      <article class="card step reveal"><div class="num">01</div><h3>Understand</h3><p>We talk through your business, users and must-have features — in Bangla or English, plain and direct.</p></article>
+      <article class="card step reveal"><div class="num">02</div><h3>Design &amp; Build</h3><p>You see a working preview early. Frontend, API and database grow together, not in isolation.</p></article>
+      <article class="card step reveal"><div class="num">03</div><h3>Test &amp; Refine</h3><p>Real flows get tested — checkout, ordering, offline mode — then polished from your feedback.</p></article>
+      <article class="card step reveal"><div class="num">04</div><h3>Launch &amp; Support</h3><p>Deployed on a live link with SEO basics, plus updates and fixes after launch as you grow.</p></article>
+    </div>
   </div>
 </section>
 
@@ -614,6 +688,25 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
   </div>
 </section>
 
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked <span class="grad-text">questions</span></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+    <div class="cta-banner reveal" style="margin-top:56px">
+      <h2>Have a project in mind?</h2>
+      <p>A store, a restaurant system, a mobile app or an API — tell me what you want to build and I will reply with a clear plan.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="#contact">Start a Project →</a>
+        <a class="btn btn-ghost2" href="#projects">See My Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
@@ -627,6 +720,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
         <div class="card info-row reveal"><i>📍</i><div><b>Location</b><span>Bangladesh · working remotely worldwide</span></div></div>
         <div class="card info-row reveal"><i>🟢</i><div><b>Availability</b><span>Available for work — new projects welcome</span></div></div>
         <div class="card info-row reveal"><i>🐙</i><div><b>GitHub</b><span><a href="https://github.com/mdtaohidhossainrodro-blip" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/mdtaohidhossainrodro-blip</a></span></div></div>
+        <div class="card info-row reveal"><i>⏰</i><div><b>Local time</b><span>Dhaka, Bangladesh — <span id="dhakaClock2">--:--</span></span></div></div>
         <div class="card info-row reveal"><i>⚡</i><div><b>Response style</b><span>Direct, practical, and focused on shipping</span></div></div>
       </div>
       <form class="card reveal" id="contactForm" novalidate>
@@ -691,6 +785,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
         <a class="fl" href="#projects">Bangladesh Map</a>
         <a class="fl" href="#projects">Brahmanbaria Weather</a>
         <a class="fl" href="#projects">Nova Assistant</a>
+        <a class="fl" href="https://github.com/mdtaohidhossainrodro-blip/prot" target="_blank" rel="noopener">This Portfolio on GitHub ↗</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -702,6 +797,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 34px;background:var(--bg2
 </footer>
 
 <button id="toTop" aria-label="Back to top">↑</button>
+
+<!-- command palette -->
+<div class="palette-back" id="paletteBack" role="dialog" aria-modal="true" aria-label="Search this site">
+  <div class="palette">
+    <input id="paletteInput" type="search" placeholder="Search projects, services, articles, sections…" aria-label="Search this site">
+    <div class="palette-results" id="paletteResults"></div>
+    <div class="palette-foot"><span><span class="kbd">↑↓</span> navigate</span><span><span class="kbd">Enter</span> open</span><span><span class="kbd">Esc</span> close</span><span style="margin-left:auto">Tip: press <span class="kbd">Ctrl</span>+<span class="kbd">K</span> anywhere</span></div>
+  </div>
+</div>
 
 <!-- project / blog modal -->
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -769,7 +873,7 @@ var PORTFOLIO_DATA = {
       long:"This very site: a premium, fully responsive portfolio with glassmorphism, theme toggle, animated sections, filterable projects with detail views, a testimonial slider, blog and validated contact form. Content lives in one centralized data layer behind an API service, so Phase 2 can swap in Django + PostgreSQL without touching the UI.",
       tech:["React-ready UI","Design System","Django (Phase 2)","PostgreSQL (Phase 2)"],
       features:["Dark / light theme","Project detail views","Scroll animations","Contact validation","Centralized mock data","API layer ready for Django"],
-      live:"#home", status:"You are viewing it" }
+      live:"#home", repo:"https://github.com/mdtaohidhossainrodro-blip/prot", status:"You are viewing it" }
   ],
   services: [
     { icon:"🎨", title:"Frontend Development", desc:"Fast, responsive interfaces that feel premium on every screen size.", points:["React single-page apps","Responsive, mobile-first UI","Animations & micro-interactions"] },
@@ -778,6 +882,13 @@ var PORTFOLIO_DATA = {
     { icon:"🔌", title:"REST API Development", desc:"Clean, documented APIs your frontend and mobile apps can trust.", points:["Django REST Framework","Token / session auth","Third-party integrations"] },
     { icon:"🗄️", title:"Database Design", desc:"Schemas that stay fast and correct as your data grows.", points:["PostgreSQL / MySQL / SQLite","Offline sync design","Data migration & backup"] },
     { icon:"⚡", title:"Website Optimization", desc:"Speed, SEO and offline support so visitors stay and convert.", points:["Performance tuning","SEO & sitemap setup","Offline / PWA fallback"] }
+  ],
+  faq: [
+    { q:"What kind of projects do you build?", a:"Complete products: e-commerce stores, restaurant ordering systems, business websites, Android apps and REST APIs — including admin/delivery panels, payment flow and offline support where it matters." },
+    { q:"Can my website also become a mobile app?", a:"Yes. Fast Saler and Kasba Kitchen both ship as a live website plus an Android app with the catalog/menu bundled for offline use, wishlist/cart and notifications." },
+    { q:"Will my app work without internet?", a:"Core features can. My map, weather and store apps embed their essential data and sync when a connection returns, so users in low-network areas are never stuck." },
+    { q:"How do payments work?", a:"Checkout can support card, bKash, Nagad and cash on delivery. A new store starts in sandbox/demo mode for safe testing, then switches live with your own merchant keys — money goes to your account, never through me." },
+    { q:"What happens after launch?", a:"You get the live link, basic SEO setup, and I stay available for fixes and new features. Products improve most after real people use them, so updates are part of the plan." }
   ],
   testimonials: [
     { text:"Placeholder testimonial — replace with a real client's words about working with Meraj, the quality of the product, and how communication felt during the project.", name:"Client Name", role:"Business Owner · Placeholder" },
@@ -899,7 +1010,7 @@ ApiService.getProjects().then(function(projects){
         '<div class="chips">'+p.tech.slice(0,4).map(function(t){return '<span class="chip">'+esc(t)+"</span>";}).join("")+"</div>"+
         '<div class="project-actions">'+
           (p.live && p.live.charAt(0)!=="#" ? '<a class="btn btn-primary btn-sm" href="'+p.live+'" target="_blank" rel="noopener">Live Demo ↗</a>' : '<span class="btn btn-ghost btn-sm" aria-label="Status">'+esc(p.status)+"</span>")+
-          '<a class="btn btn-ghost btn-sm" href="https://github.com/mdtaohidhossainrodro-blip" target="_blank" rel="noopener" aria-label="GitHub repository for '+esc(p.name)+'">GitHub ↗</a>'+
+          '<a class="btn btn-ghost btn-sm" href="'+(p.repo||"https://github.com/mdtaohidhossainrodro-blip")+'" target="_blank" rel="noopener" aria-label="GitHub repository for '+esc(p.name)+'">GitHub ↗</a>'+
           '<button class="btn btn-ghost btn-sm details-btn" data-details="'+p.id+'">View Details</button>'+
         "</div></div></article>";
   }).join("");
@@ -1092,6 +1203,102 @@ window.addEventListener("scroll",function(){
   $$(".nav-links a").forEach(function(a){ a.classList.toggle("active",a.getAttribute("href")==="#"+current); });
 },{passive:true});
 $("#toTop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+
+/* FAQ accordion */
+$("#faqList").innerHTML=PORTFOLIO_DATA.faq.map(function(f,i){
+  return '<article class="card faq reveal"><button aria-expanded="false" data-faq="'+i+'"><span>'+esc(f.q)+'</span><span class="plus" aria-hidden="true">+</span></button><div class="ans">'+esc(f.a)+"</div></article>";
+}).join("");
+$$("[data-faq]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var item=btn.closest(".faq"), was=item.classList.contains("open");
+    $$(".faq").forEach(function(x){x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!was){ item.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  });
+});
+
+/* Dhaka clock */
+function tickClock(){
+  try{
+    var t=new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit"});
+    var a=$("#dhakaClock"),b=$("#dhakaClock2"); if(a)a.textContent=t; if(b)b.textContent=t;
+  }catch(e){}
+}
+tickClock(); setInterval(tickClock,30000);
+
+/* project search + category combined */
+var activeFilter="all";
+function applyProjectFilter(){
+  var q=($("#projectSearch").value||"").trim().toLowerCase(), shown=0;
+  $$("#projectGrid .project").forEach(function(card,i){
+    var p=projectsCache[i]; if(!p) return;
+    var hay=(p.name+" "+p.catLabel+" "+p.desc+" "+p.tech.join(" ")+" "+p.features.join(" ")).toLowerCase();
+    var ok=(activeFilter==="all"||card.getAttribute("data-cat")===activeFilter)&&(!q||hay.indexOf(q)>-1);
+    card.classList.toggle("hide",!ok); if(ok)shown++;
+  });
+  $("#projectCount").textContent=shown+" of "+projectsCache.length+" projects";
+  $("#noResults").classList.toggle("show",shown===0);
+}
+$("#projectSearch").addEventListener("input",applyProjectFilter);
+$("#clearSearch").addEventListener("click",function(){ $("#projectSearch").value=""; applyProjectFilter(); $("#projectSearch").focus(); });
+$$(".filter-btn").forEach(function(btn){ btn.addEventListener("click",function(){ activeFilter=btn.getAttribute("data-filter"); applyProjectFilter(); }); });
+setTimeout(applyProjectFilter,350);
+
+/* card glow follows cursor (desktop) */
+document.addEventListener("pointermove",function(e){
+  var card=e.target.closest?e.target.closest(".project"):null; if(!card)return;
+  var r=card.getBoundingClientRect();
+  card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+  card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+},{passive:true});
+
+/* scroll progress */
+window.addEventListener("scroll",function(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  $("#progress").style.width=(max>0?(h.scrollTop/max*100):0)+"%";
+},{passive:true});
+
+/* command palette */
+var paletteBack=$("#paletteBack"), paletteInput=$("#paletteInput"), paletteSel=0, paletteItems=[];
+function paletteData(){
+  var items=[
+    {icon:"🏠",title:"Home",sub:"Section",go:function(){location.hash="#home";}},
+    {icon:"👤",title:"About Me",sub:"Section",go:function(){location.hash="#about";}},
+    {icon:"🧰",title:"Skills",sub:"Section",go:function(){location.hash="#skills";}},
+    {icon:"💼",title:"Projects",sub:"Section",go:function(){location.hash="#projects";}},
+    {icon:"🛠️",title:"Services",sub:"Section",go:function(){location.hash="#services";}},
+    {icon:"❓",title:"FAQ",sub:"Section",go:function(){location.hash="#faq";}},
+    {icon:"✉️",title:"Contact",sub:"Section",go:function(){location.hash="#contact";}},
+    {icon:"⬇️",title:"Download CV",sub:"Action",go:downloadCV}
+  ];
+  projectsCache.forEach(function(p){ items.push({icon:p.icon,title:p.name,sub:"Project · "+p.catLabel,go:function(){openProject(p.id);}}); });
+  PORTFOLIO_DATA.services.forEach(function(s){ items.push({icon:s.icon,title:s.title,sub:"Service",go:function(){location.hash="#services";}}); });
+  blogCache.forEach(function(b,i){ items.push({icon:b.icon,title:b.title,sub:"Article · "+b.cat,go:function(){openPost(i);}}); });
+  return items;
+}
+function renderPalette(){
+  var q=paletteInput.value.trim().toLowerCase();
+  paletteItems=paletteData().filter(function(it){ return !q||(it.title+" "+it.sub).toLowerCase().indexOf(q)>-1; });
+  if(paletteSel>=paletteItems.length)paletteSel=0;
+  $("#paletteResults").innerHTML=paletteItems.length?paletteItems.map(function(it,i){
+    return '<button class="palette-item'+(i===paletteSel?" sel":"")+'" data-pi="'+i+'"><i aria-hidden="true">'+it.icon+"</i><span><b>"+esc(it.title)+"</b><span>"+esc(it.sub)+"</span></span></button>";
+  }).join(""):'<p style="padding:22px;color:var(--muted);text-align:center">Nothing matches — try “store”, “voice” or “contact”.</p>';
+  $$("[data-pi]").forEach(function(b){ b.addEventListener("click",function(){ choosePalette(+b.getAttribute("data-pi")); }); });
+}
+function choosePalette(i){ var it=paletteItems[i]; if(!it)return; closePalette(); setTimeout(it.go,60); }
+function openPalette(){ paletteBack.classList.add("open"); document.body.style.overflow="hidden"; paletteInput.value=""; paletteSel=0; renderPalette(); setTimeout(function(){paletteInput.focus();},40); }
+function closePalette(){ paletteBack.classList.remove("open"); if(!modalBack.classList.contains("open"))document.body.style.overflow=""; }
+$("#paletteBtn").addEventListener("click",openPalette);
+paletteBack.addEventListener("click",function(e){ if(e.target===paletteBack)closePalette(); });
+paletteInput.addEventListener("input",function(){ paletteSel=0; renderPalette(); });
+paletteInput.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"){ e.preventDefault(); paletteSel=Math.min(paletteSel+1,paletteItems.length-1); renderPalette(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); paletteSel=Math.max(paletteSel-1,0); renderPalette(); }
+  else if(e.key==="Enter"){ e.preventDefault(); choosePalette(paletteSel); }
+});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); paletteBack.classList.contains("open")?closePalette():openPalette(); }
+  if(e.key==="Escape"&&paletteBack.classList.contains("open"))closePalette();
+});
 
 $("#year").textContent=new Date().getFullYear();
 setTimeout(function(){ $$("[data-count]").forEach(runCounter); },2600);
