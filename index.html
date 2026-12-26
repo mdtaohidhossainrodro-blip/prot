@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
 /* my colours — green from our flag, marigold for the fun parts.
    style idea: my own notebook. dot paper, hard shadows, hand-written notes. */
@@ -554,6 +554,151 @@ form.msg.rv{--rv-rot:.4deg}
   .btn::after{display:none}
   .details.open{animation:none}
 }
+
+/* ===== stylish pass — editorial type, floating nav, colour picker, dock ===== */
+h1,h2,h3,.logo,.foot-big,.hero-word,.numbers b,.service .no,.project .ghost,.marquee-track span,.sticker{
+  font-family:"Bricolage Grotesque",Poppins,"Hind Siliguri",sans-serif}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.015em}
+.sec-title{font-size:clamp(32px,4.6vw,46px);letter-spacing:-.01em}
+h1 em,h2 em,.foot-cta em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;color:var(--orange);letter-spacing:0}
+.sec-title em{color:var(--green-dark)}
+body.dark .sec-title em{color:var(--green)}
+html{scroll-padding-top:104px}
+
+/* floating pill navbar */
+header{top:12px;background:transparent;border-bottom:0}
+.nav{height:62px;background:var(--card);border:2px solid var(--ink);border-radius:999px;
+  box-shadow:var(--hard-sm);padding:0 10px 0 24px}
+.theme-btn,.menu-btn{box-shadow:none}
+.theme-btn{transition:transform .3s ease}
+.theme-btn:hover{transform:rotate(-14deg) scale(1.06)}
+.mobile-nav{margin-top:10px;background:var(--card);border:2px solid var(--ink);
+  border-radius:20px;box-shadow:var(--hard-sm);padding:6px 22px 14px}
+
+/* rounder, softer shapes everywhere */
+.btn,.btn-small{border-radius:999px}
+.project,.service{border-radius:22px}
+.skill-box,.facts,form.msg,.numbers{border-radius:20px}
+.sec-no{border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0;transition:transform .3s ease}
+.sec-head:hover .sec-no{transform:rotate(14deg) scale(1.08)}
+.tag:hover{transform:translateY(-2px) rotate(-2deg)}
+.numbers b{font-size:32px}
+form.msg input,form.msg textarea{border-radius:14px}
+form.msg input:focus,form.msg textarea:focus{box-shadow:var(--hard-sm)}
+.info span a,.hero-links a{background:linear-gradient(transparent 62%,rgba(242,183,5,.55) 62%);padding:0 2px}
+
+/* giant outlined ghost word behind each section */
+section{overflow:clip}
+section .container{z-index:1}
+section::before{position:absolute;top:8px;right:-8px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Bricolage Grotesque",Poppins,sans-serif;font-weight:800;line-height:1;
+  font-size:clamp(56px,12vw,150px);color:transparent;-webkit-text-stroke:1.5px var(--word-stroke);opacity:.6}
+#about::before{content:"ABOUT"}
+#skills::before{content:"SKILLS"}
+#projects::before{content:"WORK"}
+#services::before{content:"SERVICES"}
+#contact::before{content:"HELLO"}
+
+/* paper grain over everything, very light */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+body.dark::after{opacity:.06}
+
+/* accent colour picker */
+.accent-pick{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.accent-pick .hand{font-size:23px;color:var(--muted);transform:rotate(-2deg);margin-right:2px}
+.dot-pick{width:27px;height:27px;border-radius:50%;background:var(--c);border:2px solid var(--ink);
+  box-shadow:2px 2px 0 rgba(22,36,28,.92);transition:transform .15s ease;padding:0}
+.dot-pick:hover{transform:scale(1.18) rotate(10deg)}
+.dot-pick.on{outline:3px solid var(--yellow);outline-offset:2px;transform:scale(1.12)}
+body[data-accent="pink"]{--orange:#d6336c}
+body[data-accent="blue"]{--orange:#2563eb}
+body[data-accent="purple"]{--orange:#7c3aed}
+body[data-accent="green"]{--orange:#0b7a55}
+body.dark[data-accent="pink"]{--orange:#ff7aa8}
+body.dark[data-accent="blue"]{--orange:#7ab3e8}
+body.dark[data-accent="purple"]{--orange:#b79cff}
+body.dark[data-accent="green"]{--orange:#2fbf8f}
+.hero-links{margin-top:18px}
+
+/* photo gets a solid yellow block behind the dashed frame */
+.photo-wrap{transition:transform .18s ease-out}
+.photo-wrap::after{content:"";position:absolute;inset:-14px 14px auto -14px;height:420px;z-index:0;
+  background:var(--yellow);border:2px solid var(--ink);border-radius:200px 200px 20px 20px}
+.photo-wrap img{filter:saturate(1.05) contrast(1.03)}
+
+/* two marquee strips crossing like posters on a wall */
+.marquee-wrap{padding:40px 0 34px;margin:-34px 0 -24px;position:relative;z-index:3}
+.marquee.alt{background:var(--orange);transform:rotate(1.15deg) scale(1.02);margin-top:-30px;z-index:3}
+.marquee.alt .marquee-track{animation-duration:32s;animation-direction:reverse}
+.marquee.alt .star{color:#16241c}
+
+/* hero entrance, one piece at a time (JS clears it after, so tilt still works) */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px) rotate(var(--r,0deg))}
+  to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.hero .avail{--r:-1deg;animation:riseIn .6s .05s ease both}
+.hero h1{animation:riseIn .65s .14s ease both}
+.hero .bangla{animation:riseIn .6s .24s ease both}
+.typed-line{animation:riseIn .6s .32s ease both}
+.hero .intro{animation:riseIn .6s .4s ease both}
+.hero-btns{animation:riseIn .6s .48s ease both}
+.accent-pick{animation:riseIn .6s .56s ease both}
+.hero-links{animation:riseIn .6s .64s ease both}
+.photo-wrap{animation:riseIn .75s .25s ease both}
+
+/* 3D tilt + light that follows the mouse on project cards */
+.tilting{transition:transform .08s ease-out!important}
+.project::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.20),transparent 46%)}
+.project:hover::after{opacity:1}
+body.dark .project::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 46%)}
+
+/* cursor dot + trailing ring (the real cursor stays visible) */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;opacity:0}
+.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--orange);transition:opacity .2s ease}
+.cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid var(--orange);
+  transition:opacity .2s ease,width .18s ease,height .18s ease,margin .18s ease,background .18s ease}
+.cursor-ring.grow{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(242,183,5,.22)}
+
+/* footer call-to-action */
+.foot-cta{display:inline-block;font-family:"Bricolage Grotesque",Poppins,sans-serif;font-weight:800;
+  font-size:clamp(34px,6vw,58px);line-height:1.12;letter-spacing:-.01em;color:#fff;margin-bottom:22px}
+.foot-cta em{color:var(--yellow)}
+.foot-cta:hover{text-decoration:none}
+.foot-cta .arr{display:inline-grid;place-items:center;width:1.12em;height:1.12em;margin-left:.14em;
+  border:2.5px solid #fff;border-radius:50%;font-size:.58em;vertical-align:.06em;
+  transition:transform .3s ease,background .3s ease,color .3s ease}
+.foot-cta:hover .arr{background:var(--yellow);color:#063f2e;transform:rotate(45deg)}
+
+/* mobile bottom dock */
+.dock{display:none}
+@media(max-width:760px){
+  header{top:10px}
+  .nav{padding-left:18px}
+  .dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);z-index:80;gap:2px;padding:6px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--card);border:2px solid var(--ink);border-radius:999px;box-shadow:var(--hard-sm)}
+  .dock a{display:flex;flex-direction:column;align-items:center;padding:6px 15px;border-radius:999px;
+    color:var(--ink);font-size:11.5px;font-weight:700;line-height:1.3}
+  .dock a i{font-style:normal;font-size:16px;line-height:1.1}
+  .dock a.active{background:var(--yellow);color:#16241c}
+  .dock a:hover{text-decoration:none}
+  body{padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #toTop{bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:760px){.theme-btn{margin-left:auto}.menu-btn{margin-left:0}}
+@media(max-width:520px){
+  .avail{border-radius:24px}
+  .dock a{padding:6px 12px}
+  .marquee-track span{font-size:16px}
+}
+@media print{body::after,.dock,#progress,#toTop{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .hero .avail,.hero h1,.hero .bangla,.typed-line,.hero .intro,.hero-btns,.accent-pick,.hero-links,.photo-wrap{animation:none}
+  .cursor-dot,.cursor-ring{display:none}
+  .sec-no,.theme-btn,.foot-cta .arr{transition:none}
+}
 </style>
 </head>
 <body>
@@ -593,7 +738,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="hero-grid">
       <div>
         <p class="avail"><i></i> Available for new projects · Kasba, Brahmanbaria</p>
-        <h1>Hi, I'm <span class="name">Meraj</span>. I build websites and apps for local businesses.</h1>
+        <h1>Hi, I'm <span class="name">Meraj</span>. I build <em>websites</em> and <em>apps</em> for local businesses.</h1>
         <p class="bangla">কসবা থেকে ওয়েবসাইট, অনলাইন দোকান আর অ্যান্ড্রয়েড অ্যাপ বানাই।</p>
         <p class="typed-line"><span class="prompt">&gt;</span> I build <span id="typed">online shops</span></p>
         <p class="intro">Most of my work is complete products, not just a homepage — an online shop with admin and delivery panels, a restaurant system with ordering and table booking, a map of the whole country down to village level. I work mainly with React, Django, Node.js and Flutter, and I try to keep everything working even when the internet is slow or gone.</p>
@@ -601,6 +746,7 @@ form.msg.rv{--rv-rot:.4deg}
           <a class="btn btn-solid" href="#projects">See my projects ↓</a>
           <button class="btn btn-outline" id="cvBtn">Download CV</button>
         </div>
+        <div class="accent-pick"><span class="hand">pick a colour &rarr;</span><button type="button" class="dot-pick on" data-accent-pick="orange" style="--c:#e86a17" aria-label="Orange accent" aria-pressed="true"></button><button type="button" class="dot-pick" data-accent-pick="pink" style="--c:#e5487c" aria-label="Pink accent" aria-pressed="false"></button><button type="button" class="dot-pick" data-accent-pick="blue" style="--c:#2b6cb0" aria-label="Blue accent" aria-pressed="false"></button><button type="button" class="dot-pick" data-accent-pick="purple" style="--c:#7c3aed" aria-label="Purple accent" aria-pressed="false"></button><button type="button" class="dot-pick" data-accent-pick="green" style="--c:#0b7a55" aria-label="Green accent" aria-pressed="false"></button></div>
         <p class="hero-links">Code on <a href="https://github.com/mdtaohidhossainrodro-blip" target="_blank" rel="noopener">GitHub</a> · Dhaka time now <span class="clock-chip" id="clock">--:--</span> · usually replies the same day</p>
       </div>
       <div class="photo-wrap">
@@ -636,7 +782,7 @@ form.msg.rv{--rv-rot:.4deg}
     <span>REACT <i class="star">✦</i> DJANGO <i class="star">✦</i> NODE.JS <i class="star">✦</i> FLUTTER <i class="star">✦</i> ANDROID <i class="star">✦</i> NEXT.JS <i class="star">✦</i> POSTGRESQL <i class="star">✦</i> TYPESCRIPT <i class="star">✦</i> KOTLIN <i class="star">✦</i> FIREBASE <i class="star">✦</i>&nbsp;</span>
     <span>REACT <i class="star">✦</i> DJANGO <i class="star">✦</i> NODE.JS <i class="star">✦</i> FLUTTER <i class="star">✦</i> ANDROID <i class="star">✦</i> NEXT.JS <i class="star">✦</i> POSTGRESQL <i class="star">✦</i> TYPESCRIPT <i class="star">✦</i> KOTLIN <i class="star">✦</i> FIREBASE <i class="star">✦</i>&nbsp;</span>
   </div>
-</div></div>
+</div><div class="marquee alt" aria-hidden="true"><div class="marquee-track"><span>AVAILABLE FOR WORK <i class="star">&#10022;</i> KASBA &rarr; WORLD <i class="star">&#10022;</i> LET'S BUILD <i class="star">&#10022;</i> BANGLA + ENGLISH <i class="star">&#10022;</i> OFFLINE-FIRST <i class="star">&#10022;</i>&nbsp;</span><span>AVAILABLE FOR WORK <i class="star">&#10022;</i> KASBA &rarr; WORLD <i class="star">&#10022;</i> LET'S BUILD <i class="star">&#10022;</i> BANGLA + ENGLISH <i class="star">&#10022;</i> OFFLINE-FIRST <i class="star">&#10022;</i>&nbsp;</span></div></div></div>
 
 <!-- ================= about ================= -->
 <section class="soft" id="about">
@@ -644,7 +790,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="sec-head">
       <span class="sec-no">01</span>
       <div>
-        <h2 class="sec-title">About me</h2>
+        <h2 class="sec-title">About <em>me</em></h2>
         <p class="sec-sub">A short version. The projects below say the rest.</p>
       </div>
     </div>
@@ -677,7 +823,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="sec-head">
       <span class="sec-no">02</span>
       <div>
-        <h2 class="sec-title">Skills</h2>
+        <h2 class="sec-title">My <em>skills</em></h2>
         <p class="sec-sub">React and Django are my main tools. Around them I use whatever the project needs.</p>
       </div>
     </div>
@@ -754,7 +900,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="sec-head">
       <span class="sec-no">03</span>
       <div>
-        <h2 class="sec-title">Projects</h2>
+        <h2 class="sec-title">My <em>projects</em></h2>
         <p class="sec-sub">Real builds, most of them live. Click “Details” on any project to see what is inside and what was hard about it.</p>
       </div>
     </div>
@@ -939,7 +1085,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="sec-head">
       <span class="sec-no">04</span>
       <div>
-        <h2 class="sec-title">What I can build for you</h2>
+        <h2 class="sec-title">What I can build for <em>you</em></h2>
         <p class="sec-sub">Four things I do most. If your idea is close to one of these, message me.</p>
       </div>
     </div>
@@ -986,7 +1132,7 @@ form.msg.rv{--rv-rot:.4deg}
     <div class="sec-head">
       <span class="sec-no">05</span>
       <div>
-        <h2 class="sec-title">Contact</h2>
+        <h2 class="sec-title">Say <em>hello</em></h2>
         <p class="sec-sub">Tell me what you want to build. A few lines is enough to start.</p>
       </div>
     </div>
@@ -1015,6 +1161,7 @@ form.msg.rv{--rv-rot:.4deg}
 
 <footer>
   <div class="container">
+    <a class="foot-cta" href="#contact">Let's build <em>something</em><span class="arr" aria-hidden="true">&#8599;</span></a>
     <p class="foot-big">Meraj<span>.</span><span class="hand">dhonnobad!</span></p>
     <div class="foot">
       <span>© <span id="year"></span> Meraj · Kasba, Brahmanbaria</span>
@@ -1024,6 +1171,13 @@ form.msg.rv{--rv-rot:.4deg}
     </div>
   </div>
 </footer>
+
+<nav class="dock" aria-label="Quick navigation">
+  <a href="#home" class="active"><i aria-hidden="true">&#8962;</i>Home</a>
+  <a href="#projects"><i aria-hidden="true">&#9672;</i>Work</a>
+  <a href="#services"><i aria-hidden="true">&#10022;</i>Services</a>
+  <a href="#contact"><i aria-hidden="true">&#9993;</i>Contact</a>
+</nav>
 
 <button id="toTop" aria-label="Back to top">↑</button>
 
@@ -1261,6 +1415,111 @@ if ('IntersectionObserver' in window) {
     if (s) io3.observe(s);
   });
 }
+
+// stylish pass — colour picker, tilt, cursor ring, dock, hero parallax
+(function () {
+  var reduced2 = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+
+  // clear entrance animations once done, so hover/tilt transforms work after
+  document.querySelectorAll('.hero .avail,.hero h1,.hero .bangla,.typed-line,.hero .intro,.hero-btns,.accent-pick,.hero-links,.photo-wrap')
+    .forEach(function (el) {
+      el.addEventListener('animationend', function () { el.style.animation = 'none'; });
+    });
+
+  // accent colour picker
+  document.querySelectorAll('[data-accent-pick]').forEach(function (btn) {
+    btn.onclick = function () {
+      document.body.setAttribute('data-accent', btn.getAttribute('data-accent-pick'));
+      document.querySelectorAll('[data-accent-pick]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on);
+      });
+    };
+  });
+
+  // mobile dock: mark the section on screen
+  if ('IntersectionObserver' in window) {
+    var dockLinks = {};
+    document.querySelectorAll('.dock a').forEach(function (a) { dockLinks[a.getAttribute('href').slice(1)] = a; });
+    var ioDock = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && dockLinks[en.target.id]) {
+          Object.keys(dockLinks).forEach(function (k) { dockLinks[k].classList.remove('active'); });
+          dockLinks[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    ['home', 'projects', 'services', 'contact'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) ioDock.observe(s);
+    });
+  }
+
+  if (!fine || reduced2) return;
+
+  // gentle 3D tilt on the photo and cards
+  document.querySelectorAll('.photo-wrap,.project,.skill-box,.service').forEach(function (el) {
+    var big = el.classList.contains('photo-wrap');
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      var max = big ? 7 : 4;
+      el.classList.add('tilting');
+      el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max).toFixed(2) +
+        'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateY(-3px)';
+      el.style.setProperty('--mx', (x * 100) + '%');
+      el.style.setProperty('--my', (y * 100) + '%');
+    });
+    el.addEventListener('mouseleave', function () {
+      el.classList.remove('tilting');
+      el.style.transform = '';
+    });
+  });
+
+  // the giant MERAJ outline drifts with the mouse
+  var hero = document.querySelector('.hero');
+  var word = document.querySelector('.hero-word');
+  if (hero && word) {
+    word.style.transition = 'transform .45s ease-out';
+    hero.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 26;
+      word.style.transform = 'translateX(calc(-50% + ' + x.toFixed(1) + 'px))';
+    });
+  }
+
+  // cursor dot + trailing ring (native cursor stays)
+  var dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  var ring = document.createElement('div');
+  ring.className = 'cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(dot);
+  document.body.appendChild(ring);
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.opacity = '1';
+    ring.style.opacity = '1';
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    var t = (e.target && e.target.closest)
+      ? e.target.closest('a,button,.tag,.project,.skill-box,.service') : null;
+    ring.classList.toggle('grow', !!t);
+  });
+  (function loop() {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseleave', function () {
+    dot.style.opacity = '0';
+    ring.style.opacity = '0';
+  });
+})();
 </script>
 </body>
 </html>
